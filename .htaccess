@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Исключаем специальные пути из роутинга
+RewriteRule ^(a|d|api|css|handlers|js|metrica|photo)/?$ - [L]
+
+# Остальные правила
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [L]
